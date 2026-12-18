@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PassForge: random password generator</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>PassForge</h1>
+  <p>Stop inventing passwords. Let randomness do it.</p>
+</header>
+<main>
+  <section class="panel">
+    <div class="tabs" role="tablist">
+      <button class="tab on" id="tPass" role="tab">Password</button>
+      <button class="tab" id="tPhrase" role="tab">Passphrase</button>
+    </div>
+
+    <div id="pwOpts">
+      <label class="slider">Length: <b id="lenV">16</b>
+        <input type="range" id="len" min="8" max="64" value="16"></label>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="lower" checked> a-z</label>
+        <label class="check"><input type="checkbox" id="upper" checked> A-Z</label>
+        <label class="check"><input type="checkbox" id="digits" checked> 0-9</label>
+        <label class="check"><input type="checkbox" id="symbols" checked> !@#$</label>
+        <label class="check"><input type="checkbox" id="amb"> Avoid look-alikes (O 0 l 1 I)</label>
+      </div>
+    </div>
+
+    <div id="phOpts" hidden>
+      <label class="slider">Words: <b id="wV">6</b>
+        <input type="range" id="words" min="3" max="10" value="6"></label>
+      <div class="checks">
+        <label class="check">Separator
+          <select id="sep"><option value="-">-</option><option value=".">.</option><option value="_">_</option><option value=" ">space</option></select></label>
+        <label class="check"><input type="checkbox" id="cap"> Capitalize</label>
+        <label class="check"><input type="checkbox" id="num"> Add number</label>
+      </div>
+    </div>
+
+    <div class="out">
+      <output id="pw" aria-live="polite">Press Generate</output>
+      <button id="copy" class="ghost" disabled>Copy</button>
+    </div>
+    <div class="meter"><div id="fill"></div></div>
+    <p id="meta" class="note"></p>
+    <p id="err" class="err" role="alert"></p>
+    <button id="gen">Generate</button>
+  </section>
+
+  <section class="panel">
+    <h2>Test a password you already use</h2>
+    <p class="note">Checked only on this computer. Nothing is stored or logged.</p>
+    <div class="out">
+      <input id="mine" type="password" placeholder="Type a password" autocomplete="off" spellcheck="false">
+      <button id="eye" class="ghost">Show</button>
+    </div>
+    <div class="meter"><div id="fill2"></div></div>
+    <p id="meta2" class="note"></p>
+    <ul id="fb"></ul>
+  </section>
+
+  <section class="panel">
+    <h2>Why this is safer</h2>
+    <ul class="why">
+      <li>Uses Python's <code>secrets</code> module, the cryptographically secure random source, not <code>random</code>.</li>
+      <li>Passwords are never saved. They exist only in this page until you close it.</li>
+      <li>Strength is measured in bits of entropy. Every extra bit doubles the guessing work.</li>
+      <li>Passphrases draw from {{ wordcount }} words, so six words is about {{ bits6 }} bits.</li>
+    </ul>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
